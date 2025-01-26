@@ -32,3 +32,44 @@ class GoalGenerateResponse(BaseModel):
 ```
 
 # ER図
+
+```mermaid
+erDiagram
+    users {
+        string userID PK
+        string email
+    }
+
+    goals {
+        string goalID PK
+        string userID FK
+        string title
+        int timeperweek
+        date limit
+        timestamp createdAt
+    }
+
+    chat {
+        string chatID PK
+        string goalID FK
+        string role
+        string content
+        boolean loading
+        string status
+    }
+
+    tasks {
+        string taskID PK
+        string goalID FK
+        string title
+        string description
+        int priority
+        int requiredTime
+        date deadline
+    }
+
+    users ||--o{ goals : "owns"
+    goals ||--o{ chat : "associated_with"
+    goals ||--o{ tasks : "includes"
+
+```
