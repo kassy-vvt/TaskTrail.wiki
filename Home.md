@@ -123,5 +123,4 @@ erDiagram
     users ||--o{ goals : "contains"
     goals ||--o{ tasks : "includes"
     goals ||--o{ chats : "includes"
-
-
+```
