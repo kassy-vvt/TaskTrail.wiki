@@ -30,3 +30,5 @@ class GoalGenerateResponse(BaseModel):
     goalId: str = Field(..., description="目標ID")
     error: Optional[str] = Field(None, description="エラーが発生した場合のメッセージ")
 ```
+
+# ER図
