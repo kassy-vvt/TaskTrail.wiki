@@ -88,42 +88,40 @@ class GoalGenerateResponse(BaseModel):
 
 ```mermaid
 erDiagram
-    Users {
-        string userID PK
+    users {
+        string user_id PK
         string email
-        Goals[] goals
+        goals[] goals
     }
 
-    Goals {
+    goals {
         string title
-        int timePerWeek
+        int time_per_week
         date deadline
-        timestamp createdAt
-        Tasks[] tasks
-        Chats[] chats
+        timestamp created_at
+        tasks[] tasks
+        chats[] chats
     }
 
-    Tasks {
+    tasks {
         string title
         string description
         int priority
-        int requiredTime
+        int required_time
         date deadline
         boolean completed
     }
 
-    Chats {
+    chats {
         string role
         string content
         boolean loading
         string status
-        timestamp createdAt
+        timestamp created_at
     }
 
-    Users ||--o{ Goals : "contains"
-    Goals ||--o{ Tasks : "includes"
-    Goals ||--o{ Chats : "includes"
+    users ||--o{ goals : "contains"
+    goals ||--o{ tasks : "includes"
+    goals ||--o{ chats : "includes"
 
-
-```
 
