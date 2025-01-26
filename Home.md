@@ -81,6 +81,7 @@ class GoalGenerateResponse(BaseModel):
 
 ## 物理モデル
 
+
 ```mermaid
 erDiagram
     Users {
@@ -90,7 +91,6 @@ erDiagram
     }
 
     Goals {
-        string goalID PK
         string title
         int timePerWeek
         date deadline
@@ -100,7 +100,6 @@ erDiagram
     }
 
     Tasks {
-        string taskID PK
         string title
         string description
         int priority
@@ -110,7 +109,6 @@ erDiagram
     }
 
     Chats {
-        string chatID PK
         string role
         string content
         boolean loading
