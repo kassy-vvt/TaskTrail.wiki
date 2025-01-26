@@ -31,45 +31,96 @@ class GoalGenerateResponse(BaseModel):
     error: Optional[str] = Field(None, description="エラーが発生した場合のメッセージ")
 ```
 
-# ER図
+# データベース設計
+## 論理モデル
+### Users（ユーザー）
+| フィールド名 | データ型  | 制約     | 説明                        |
+|--------------|-----------|----------|-----------------------------|
+| userID       | string    | PK       | ユーザーを一意に識別するID   |
+| email        | string    | NOT NULL | ユーザーのメールアドレス     |
+
+---
+
+### Goals（目標）
+| フィールド名  | データ型  | 制約             | 説明                          |
+|---------------|-----------|------------------|-------------------------------|
+| goalID        | string    | PK               | 目標を一意に識別するID         |
+| userID        | string    | FK (users.userID)| この目標を所有するユーザーのID |
+| title         | string    | NOT NULL         | 目標のタイトル                |
+| timePerWeek   | int       |                  | 1週間に費やす時間              |
+| deadline      | date      |                  | 目標の締め切り日              |
+| createdAt     | timestamp | DEFAULT NOW()    | 目標が作成された日時           |
+
+---
+
+### Chats（チャット）
+| フィールド名 | データ型  | 制約             | 説明                          |
+|--------------|-----------|------------------|-------------------------------|
+| chatID       | string    | PK               | チャットを一意に識別するID     |
+| goalID       | string    | FK (goals.goalID)| 関連付けられた目標のID         |
+| role         | string    | NOT NULL         | 発言者の役割（例: user, model）|
+| content      | string    |                  | チャットの内容                 |
+| loading      | boolean   |                  | チャットが進行中かどうか        |
+| status       | string    |                  | チャットの状態                 |
+| createdAt    | timestamp | DEFAULT NOW()    | チャットが作成された日時        |
+
+---
+
+### Tasks（タスク）
+| フィールド名  | データ型  | 制約             | 説明                          |
+|---------------|-----------|------------------|-------------------------------|
+| taskID        | string    | PK               | タスクを一意に識別するID       |
+| goalID        | string    | FK (goals.goalID)| 関連付けられた目標のID         |
+| title         | string    | NOT NULL         | タスクのタイトル               |
+| description   | string    |                  | タスクの詳細な説明              |
+| priority      | int       |                  | タスクの優先度                 |
+| requiredTime  | int       |                  | タスクを完了するのに必要な時間 |
+| deadline      | date      |                  | タスクの締め切り日             |
+| completed     | boolean   | DEFAULT FALSE    | タスクが完了しているかどうか    |
+
+## 物理モデル
 
 ```mermaid
 erDiagram
-    users {
+    Users {
         string userID PK
         string email
+        Goals[] goals
     }
 
-    goals {
+    Goals {
         string goalID PK
-        string userID FK
         string title
-        int timeperweek
-        date limit
+        int timePerWeek
+        date deadline
         timestamp createdAt
+        Tasks[] tasks
+        Chats[] chats
     }
 
-    chat {
-        string chatID PK
-        string goalID FK
-        string role
-        string content
-        boolean loading
-        string status
-    }
-
-    tasks {
+    Tasks {
         string taskID PK
-        string goalID FK
         string title
         string description
         int priority
         int requiredTime
         date deadline
+        boolean completed
     }
 
-    users ||--o{ goals : "owns"
-    goals ||--o{ chat : "associated_with"
-    goals ||--o{ tasks : "includes"
+    Chats {
+        string chatID PK
+        string role
+        string content
+        boolean loading
+        string status
+        timestamp createdAt
+    }
+
+    Users ||--o{ Goals : "contains"
+    Goals ||--o{ Tasks : "includes"
+    Goals ||--o{ Chats : "includes"
+
 
 ```
+
