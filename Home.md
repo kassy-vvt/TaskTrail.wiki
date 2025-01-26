@@ -33,7 +33,8 @@ class GoalGenerateResponse(BaseModel):
 
 # データベース設計
 ## 論理モデル
-### Users（ユーザー）
+### users（ユーザー）
+
 | フィールド名 | データ型  | 制約     | 説明                        |
 |--------------|-----------|----------|-----------------------------|
 | userID       | string    | PK       | ユーザーを一意に識別するID   |
@@ -41,11 +42,10 @@ class GoalGenerateResponse(BaseModel):
 
 ---
 
-### Goals（目標）
+### goals（目標）
+ユーザは複数の目標を設定することが出来ます。
 | フィールド名  | データ型  | 制約             | 説明                          |
 |---------------|-----------|------------------|-------------------------------|
-| goalID        | string    | PK               | 目標を一意に識別するID         |
-| userID        | string    | FK (users.userID)| この目標を所有するユーザーのID |
 | title         | string    | NOT NULL         | 目標のタイトル                |
 | timePerWeek   | int       |                  | 1週間に費やす時間              |
 | deadline      | date      |                  | 目標の締め切り日              |
@@ -54,10 +54,11 @@ class GoalGenerateResponse(BaseModel):
 ---
 
 ### Chats（チャット）
+目標に関するLLMとのやりとりを履歴として残しています。
+タスクを生成する時に過去のやりとりを考慮させるために記録します。
+
 | フィールド名 | データ型  | 制約             | 説明                          |
 |--------------|-----------|------------------|-------------------------------|
-| chatID       | string    | PK               | チャットを一意に識別するID     |
-| goalID       | string    | FK (goals.goalID)| 関連付けられた目標のID         |
 | role         | string    | NOT NULL         | 発言者の役割（例: user, model）|
 | content      | string    |                  | チャットの内容                 |
 | loading      | boolean   |                  | チャットが進行中かどうか        |
@@ -67,10 +68,10 @@ class GoalGenerateResponse(BaseModel):
 ---
 
 ### Tasks（タスク）
+目標やチャットの履歴を使って生成されたタスクの一覧です。
+
 | フィールド名  | データ型  | 制約             | 説明                          |
 |---------------|-----------|------------------|-------------------------------|
-| taskID        | string    | PK               | タスクを一意に識別するID       |
-| goalID        | string    | FK (goals.goalID)| 関連付けられた目標のID         |
 | title         | string    | NOT NULL         | タスクのタイトル               |
 | description   | string    |                  | タスクの詳細な説明              |
 | priority      | int       |                  | タスクの優先度                 |
